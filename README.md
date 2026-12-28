@@ -33,6 +33,10 @@ Everything is in `index.html`:
   Patterns page, with each dot sized by the tone of a photo.
 - **Colours / content width** — CSS variables at the top of `stylesheet.css`.
 
+After changing `stylesheet.css` or `script.js`, raise the `?v=` number where the pages link to them.
+Browsers keep those files for ten minutes, so without it a returning visitor gets the new page with
+the old styles.
+
 ## Preview locally
 
 ```bash
