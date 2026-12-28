@@ -37,9 +37,8 @@
 
   --text:  #23211d;
   --muted: #6f6a61;
-  --link:  #3a5a8c;
+  --link:  #355e4b;
   --rule:  #e6e0d3;
-  --desc:  #3c3934;
   --bg:    #f8f5ee;
   --maxw:  780px;
 }
@@ -50,18 +49,16 @@
   :root:not([data-theme="light"]) {
     --text:  #e9e4da;
     --muted: #9c968b;
-    --link:  #9db8dd;
+    --link:  #a3c4b0;
     --rule:  #2b2620;
-    --desc:  #cbc5ba;
     --bg:    #1a1714;
   }
 }
 :root[data-theme="dark"] {
   --text:  #e9e4da;
   --muted: #9c968b;
-  --link:  #9db8dd;
+  --link:  #a3c4b0;
   --rule:  #2b2620;
-  --desc:  #cbc5ba;
   --bg:    #1a1714;
 }
 
@@ -127,7 +124,7 @@ img { max-width: 100%; }
 #theme-toggle[data-effective="dark"] .i-moon { display: none; }
 #theme-toggle[data-effective="dark"] .i-sun  { display: block; }
 
-/* ---------- Header: bio + photo ---------- */
+/* ---------- Header: bio + portrait ---------- */
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -138,25 +135,27 @@ img { max-width: 100%; }
 
 .header .bio { flex: 1 1 340px; min-width: 0; }
 
-.header .photo { flex: 0 0 200px; text-align: center; }
-.header .photo img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
+.header .photo { flex: 0 0 250px; }
+.header .photo img { display: block; width: 250px; height: 250px; }
+
+/* One drawing per theme: dark dots on paper, light dots on the dark page. */
+.header .photo .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .header .photo .on-light { display: none; }
+  :root:not([data-theme="light"]) .header .photo .on-dark { display: block; }
 }
+:root[data-theme="dark"] .header .photo .on-light { display: none; }
+:root[data-theme="dark"] .header .photo .on-dark { display: block; }
 
 .name {
   margin: 0 0 6px;
   font-size: 33px;
   font-weight: 600;
   letter-spacing: -0.005em;
-  text-align: center;
 }
 
 .name-note {
   margin: 0 0 18px;
-  text-align: center;
   font-size: 16px;
   color: var(--muted);
 }
@@ -165,10 +164,7 @@ img { max-width: 100%; }
 
 .bio p { margin: 0 0 15px; }
 
-.links {
-  margin-top: 20px;
-  text-align: center;
-}
+.links { margin-top: 20px; }
 
 /* ---------- Sections ---------- */
 section { margin-top: 52px; }
@@ -181,50 +177,10 @@ h2 {
   border-bottom: 1px solid var(--rule);
 }
 
-/* ---------- News ---------- */
-.item { margin-bottom: 12px; }
-
-/* ---------- Publications ---------- */
-.pub {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 22px 0;
-}
-
-.pub + .pub { border-top: 1px solid var(--rule); }
-
-.pub .thumb { flex: 0 0 150px; }
-.pub .thumb img {
-  width: 150px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  display: block;
-}
-
-.pub .info { flex: 1 1 auto; min-width: 0; }
-
-.papertitle { font-weight: 600; }
-
-.venue { font-style: italic; color: var(--muted); }
-
-.desc { margin: 8px 0 0; color: var(--desc); }
-
-/* Earlier papers — compact list, no thumbnails. Keeps the record complete
-   without letting older work dilute the three that carry the story. */
-.pub-more {
-  border-top: 1px solid var(--rule);
-  padding-top: 20px;
-}
-
-.pub-more h3 {
-  margin: 0 0 10px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.pub-more p { margin: 0 0 10px; }
+/* ---------- Work: plain list ---------- */
+.papers { list-style: none; margin: 0; padding: 0; }
+.papers li { margin: 0 0 14px; }
+.papers .where { display: block; font-size: 16px; color: var(--muted); }
 
 /* ---------- Research agenda page ---------- */
 .agenda h2 { margin-top: 8px; }
@@ -357,12 +313,8 @@ footer {
   .container { padding: 32px 0 52px; }
 
   .header { gap: 22px; }
-  .header .photo { order: -1; flex-basis: auto; }   /* photo above bio */
-  .header .photo img { width: 168px; height: 168px; }
-
-  .pub { flex-direction: column; align-items: center; gap: 14px; }
-  .pub .thumb { flex-basis: auto; }
-  .pub .info { width: 100%; }
+  .header .photo { order: -1; flex-basis: 100%; }   /* portrait above bio */
+  .header .photo img { width: 215px; height: 215px; }
 
   #theme-toggle { top: 12px; right: 12px; }
 }

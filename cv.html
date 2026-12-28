@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Han Xuanyuan — CV</title>
-  <meta name="description" content="Curriculum vitae of Han Xuanyuan — Anthropic Fellow.">
+  <title>CV · Han Xuanyuan</title>
+  <meta name="description" content="Curriculum vitae of Han Xuanyuan.">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
@@ -35,14 +35,17 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      flex-wrap: wrap;
     }
+    .entry-head > div:first-child { min-width: 0; }
     .entry-head .dates { color: var(--muted); white-space: nowrap; font-size: 15px; }
     .entry .org { font-weight: 700; }
     .entry .role, .entry .deg { font-style: italic; color: var(--muted); }
     .entry ul { margin: 4px 0 0; padding-left: 20px; }
     .entry li { margin: 3px 0; }
     .subentry { margin-top: 8px; }
+    @media (max-width: 640px) {
+      .entry-head { flex-wrap: wrap; gap: 0 16px; }   /* dates drop below the heading */
+    }
 
     .pubs { list-style: none; padding: 0; margin: 0; }
     .pubs li { margin-bottom: 12px; }
@@ -70,68 +73,21 @@
     <p class="cv-contact">
       <a href="mailto:hxuany0@gmail.com">hxuany0@gmail.com</a> &nbsp;·&nbsp;
       <a href="https://han.wales">han.wales</a> &nbsp;·&nbsp;
-      <a href="https://scholar.google.com/citations?user=jKWsPloAAAAJ">Google&nbsp;Scholar</a> &nbsp;·&nbsp;
-      UK Citizen
+      <a href="https://scholar.google.com/citations?user=jKWsPloAAAAJ">Google&nbsp;Scholar</a>
     </p>
     <p class="cv-role">Anthropic Fellow</p>
   </div>
-
-  <section>
-    <h2>Education</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div><span class="org">University of Cambridge</span>, Churchill College</div>
-        <div class="dates">2018 – 2022</div>
-      </div>
-
-      <div class="subentry">
-        <div class="entry-head">
-          <div class="deg">MEng in Computer Science — Distinction (equiv. GPA 4.0)</div>
-          <div class="dates">2021 – 2022</div>
-        </div>
-        <ul>
-          <li>Dissertation: <a href="files/meng-thesis.pdf">Interpretability of Graph Neural Networks</a>; advised by <a href="https://www.cst.cam.ac.uk/people/pl219">Pietro Liò</a>.</li>
-          <li>Highlighted modules: graph representation learning, NLP, reinforcement learning, and probabilistic ML.</li>
-          <li>Churchill College Scholarship (2022); Hack Cambridge award winner (2022).</li>
-        </ul>
-      </div>
-
-      <div class="subentry">
-        <div class="entry-head">
-          <div class="deg">BA in Computer Science — First Class Honours (equiv. GPA 4.0)</div>
-          <div class="dates">2018 – 2021</div>
-        </div>
-        <ul>
-          <li>Dissertation: <a href="files/ba-thesis.pdf">Privacy-Preserving Machine Learning using Homomorphic Encryption</a>.</li>
-          <li>Highlighted modules: deep learning, machine learning, computer vision, and information theory.</li>
-          <li>Churchill College Scholarship (2021); Hack Cambridge finalist (2021); Distinguished Talk, Churchill CS Talks (2020).</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div><span class="org">Gower College and Bishop Gore School</span>, Swansea, Wales</div>
-        <div class="dates">2011 – 2018</div>
-      </div>
-      <ul>
-        <li>A-levels: 4A*s / 98.6% overall with a perfect score in Maths — top student in all subjects. GCSEs: 12A*s.</li>
-        <li>British Maths Olympiad (Distinction, 2016); Senior Team Maths Challenge (1st in Wales, 2017); Netcraft Award (top-10 Computer Science A-level nationally, 2018).</li>
-      </ul>
-    </div>
-  </section>
 
   <section>
     <h2>Experience</h2>
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">Anthropic Fellows</span>, London — <span class="role">AI Safety Fellow</span></div>
+        <div><span class="org">Anthropic Fellows</span>, London &nbsp;·&nbsp; <span class="role">AI Safety Fellow</span></div>
         <div class="dates">Aug 2026 – Present</div>
       </div>
       <ul>
-        <li>Designing and building a benchmark of realistic environments to evaluate how good Claude is at keeping a secret (mentor: Scott Emmons).</li>
+        <li>Developed <a href="https://github.com/safety-research/secret-bench">SecretBench</a>, a benchmark of realistic environments that tests how well large language models keep secrets when pressed to reveal them (mentor: Scott Emmons).</li>
         <li>Post-trained open-weight models with SFT and RL on multi-GPU clusters to elicit secret-keeping behaviour.</li>
         <li>Benchmark adopted in the <a href="https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf">Claude Fable 5.2</a> (§6.6.4.7) and <a href="https://www.anthropic.com/claude-haiku-5-5-system-card">Claude Haiku 5.5</a> (§6.4.2.3) system cards.</li>
       </ul>
@@ -139,7 +95,7 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">Supervised Program for Alignment Research</span>, Remote — <span class="role">Research Fellow</span></div>
+        <div><span class="org">Supervised Program for Alignment Research</span>, Remote &nbsp;·&nbsp; <span class="role">Research Fellow</span></div>
         <div class="dates">Feb 2026 – May 2026 (part-time)</div>
       </div>
       <ul>
@@ -151,8 +107,8 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">Tower Research Capital</span>, London — <span class="role">Quantitative Trading Researcher</span></div>
-        <div class="dates">Sep 2025 – Present (on sabbatical)</div>
+        <div><span class="org">Tower Research Capital</span>, London &nbsp;·&nbsp; <span class="role">Quantitative Trading Researcher</span></div>
+        <div class="dates">Sep 2025 – Dec 2026</div>
       </div>
       <ul>
         <li>Researched and built predictive models for high-frequency trading.</li>
@@ -162,7 +118,7 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">DRW</span>, London — <span class="role">Quantitative Researcher</span></div>
+        <div><span class="org">DRW</span>, London &nbsp;·&nbsp; <span class="role">Quantitative Researcher</span></div>
         <div class="dates">Sep 2023 – Jul 2025</div>
       </div>
       <ul>
@@ -182,7 +138,7 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">Amazon Lab126</span>, Cambridge — <span class="role">SDE Intern (computer vision and camera hardware)</span></div>
+        <div><span class="org">Amazon Lab126</span>, Cambridge &nbsp;·&nbsp; <span class="role">SDE Intern (computer vision and camera hardware)</span></div>
         <div class="dates">Summer 2021</div>
       </div>
       <ul>
@@ -192,7 +148,7 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div><span class="org">Informetis Europe</span>, Cambridge — <span class="role">Machine Learning and Data Science Intern</span></div>
+        <div><span class="org">Informetis Europe</span>, Cambridge &nbsp;·&nbsp; <span class="role">Machine Learning and Data Science Intern</span></div>
         <div class="dates">Summer 2020</div>
       </div>
       <ul>
@@ -202,10 +158,44 @@
   </section>
 
   <section>
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div><span class="org">University of Cambridge</span>, Churchill College</div>
+        <div class="dates">2018 – 2022</div>
+      </div>
+
+      <div class="subentry">
+        <div class="entry-head">
+          <div class="deg">MEng in Computer Science, Distinction</div>
+          <div class="dates">2021 – 2022</div>
+        </div>
+        <ul>
+          <li>Dissertation: <a href="files/meng-thesis.pdf">Interpretability of Graph Neural Networks</a>; advised by <a href="https://www.cst.cam.ac.uk/people/pl219">Pietro Liò</a>.</li>
+          <li>College Prize Scholarship (2022).</li>
+        </ul>
+      </div>
+
+      <div class="subentry">
+        <div class="entry-head">
+          <div class="deg">BA in Computer Science, First Class Honours</div>
+          <div class="dates">2018 – 2021</div>
+        </div>
+        <ul>
+          <li>Dissertation: <a href="files/ba-thesis.pdf">Privacy-Preserving Machine Learning using Homomorphic Encryption</a>.</li>
+          <li>College Prize Scholarship (2021).</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <section>
     <h2>Publications</h2>
     <ul class="pubs">
       <li>
-        <a href="https://openreview.net/forum?id=JfN7nRdBxA" class="pub-title">Temporal Crosscoders: Sparse Feature Discovery Across Sequence Positions</a><br>
+        <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/151653" class="pub-title">Temporal Crosscoders: Sparse Feature Discovery Across Sequence Positions</a><br>
         <span class="pub-meta">D. Manning-Coe, <strong>H. Xuanyuan</strong>, A. Deshpande, A. Shportko, W. Fei. <span class="pub-venue">Accepted to NeurIPS 2026 (main track); earlier version at the ICML 2026 Mechanistic Interpretability Workshop.</span></span>
       </li>
       <li>
@@ -228,32 +218,30 @@
   </section>
 
   <section>
-    <h2>Peer Review</h2>
+    <h2>Peer Review and Judging</h2>
     <ul class="pubs">
+      <li>Judge, Claude Code Build Day, Astana, Kazakhstan, 2026.</li>
+      <li>Program committee member, AAAI-27 Workshop on Evaluating AI Interventions: Causal and Longitudinal Human Effects (CALE-AI), 2026.</li>
+      <li>Reviewer, AAAI-27 Workshop on Agentic Laboratories, 2026.</li>
       <li>Reviewer, AAAI-27 Workshop on Loyal Agents, 2026.</li>
       <li>Reviewer, AAAI-27 Workshop on Trustworthy Evolution of AI Agents (TEA-OS), 2026.</li>
       <li>Reviewer, AAAI-27 Workshop on Security and Privacy Foundations for LLMs (SPF-LLM), 2026.</li>
+      <li>Reviewer, AAAI-27 Workshop on Disinformation and Misinformation under the Lens of Generative AI Safety (DiMiGenAIS), 2026.</li>
       <li>Reviewer, NeurIPS 2025 Workshop on Unifying Representations in Neural Models (UniReps), 2025.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Supervision</h2>
+    <h2>Talks</h2>
     <ul class="pubs">
-      <li>Supervised Lukas Pertl's research on superposition in graph neural networks that became a joint paper at the NeurIPS 2025 UniReps Workshop (PMLR).</li>
+      <li>Sapienza University of Rome (GLADIA lab), invited talk (remote), Dec 2026.</li>
+      <li>Imperial College London (CIRCLE group, Department of Computing), invited talk, Dec 2026.</li>
+      <li>Claude Code Build Day, Astana, Kazakhstan, invited talk (remote), Dec 2026.</li>
+      <li>Oxford AI Safety Initiative (OAISI), Oxford, invited talk, Nov 2026.</li>
+      <li>AAAI Conference on Artificial Intelligence (AAAI 2023), Washington, DC, oral presentation, Feb 2023.</li>
+      <li>Learning on Graphs Conference (LoG 2022), Cambridge local meetup, invited talk, Dec 2022.</li>
+      <li>Artificial Intelligence Research Group seminar, University of Cambridge, invited talk, Nov 2022.</li>
     </ul>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <table class="skills-table">
-      <tr><td><strong>Programming</strong></td><td>Python, C++, Java, JavaScript, SQL</td></tr>
-      <tr><td><strong>ML/DL</strong></td><td>PyTorch, Hugging Face, NumPy, pandas, scikit-learn, matplotlib</td></tr>
-      <tr><td><strong>Infrastructure</strong></td><td>Slurm, HTCondor, RunPod, CUDA, Linux, Bash, pytest</td></tr>
-      <tr><td><strong>Research automation</strong></td><td>LLM-as-a-judge, agentic autoresearch</td></tr>
-      <tr><td><strong>Languages</strong></td><td>English (native), Mandarin (working)</td></tr>
-      <tr><td><strong>Interests</strong></td><td>Weightlifting, Cooking</td></tr>
-    </table>
   </section>
 
   <footer>
